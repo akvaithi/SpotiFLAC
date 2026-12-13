@@ -3,7 +3,7 @@
 This section supersedes the historical Telegram and ZimaOS instructions below.
 Arun requested restoration of Arpeggi acquisition using us.doubledouble.top.
 
-- Edit on the Mac in ~/Developer/SpotiFLAC, push, then pull on akvcloud.
+- Edit in your development checkout, push, let GitHub build the image, then update the server's copy.
 - The download source is doubledouble-gateway/gateway.py, installed into the existing
   Chromium container by deploy/doubledouble-browser.service. No Telegram service runs.
 - The site's own CAPTCHA must be completed by the user in server Chromium. Never
@@ -13,7 +13,7 @@ Arun requested restoration of Arpeggi acquisition using us.doubledouble.top.
 - Use exact Deezer track links from the existing facade. No fuzzy source search.
 - A ZIP must contain exactly one FLAC. Validate its original identity before retagging.
 - The service uses /srv/media/Music and /srv/fast/apps/SpotiFLAC/config on akvcloud.
-- Read Navidrome and SpotiFLAC API credentials from the Mac Keychain at deploy time;
+- Read Navidrome and SpotiFLAC API credentials from the secret store at deploy time;
   pass them to compose through its process environment, never through a committed file.
 - The music listener on port 4533 fronts Navidrome. Only /rest/ is intercepted;
   its web interface and native API pass through. Navidrome stays at container port
@@ -50,7 +50,7 @@ download engine in `backend/` is reused mostly unchanged. Personal/self-hosted u
 Paste a Spotify track/album/playlist URL (or search) → resolves to a Deezer track
 link → downloads lossless FLAC to a mounted volume via the **flacit-gateway**
 sidecar, which drives Telegram's `@deezload2bot` over MTProto (Telethon) and pulls
-the file with 16 parallel connections. Runs on the user's ZimaOS box in Docker.
+the file with 16 parallel connections. Ran on a ZimaOS box then; see the top of this file for now.
 
 This is SpotiFLAC's **only** download source — the Tidal/Qobuz/Amazon engines, the
 community Cloudflare verification bridge, and the Tidal PKCE gateway were removed
