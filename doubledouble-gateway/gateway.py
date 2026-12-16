@@ -146,7 +146,7 @@ class Browser:
         try:
             pages = json.load(urllib.request.urlopen(CDP + '/json/list', timeout=2))
         except (OSError, ValueError):
-            env = dict(os.environ, DISPLAY=os.environ.get('DD_DISPLAY', ':0'))
+            env = dict(os.environ, DISPLAY=os.environ.get('DD_DISPLAY', ':1'))
             self.process = subprocess.Popen([
                 '/usr/lib/chromium/chromium', '--no-sandbox', '--disable-dev-shm-usage',
                 '--remote-debugging-port=9223', '--user-data-dir=' + str(HOME / 'profile'),
